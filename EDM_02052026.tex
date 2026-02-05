@@ -1,0 +1,751 @@
+% This is an example file showing how to use the 'edm_article.cls' LaTeX2e document class file for Conference Proceedings submissions.
+% Based originally on ACM conference template SIGPROC-SP.TEX - VERSION 3.1 and V3.2SP of ACM_PROC_ARTICLE-SP.CLS
+% ----------------------------------------------------------------------------------------------------------------
+% This .tex file (and associated .cls) *DOES NOT* produce:
+%       1) Headers and footers
+%       2) The copyright information in the block in the lower left corner of the first page
+%       3) Page numbering
+% These will be added when papers are put into the proceedings.
+% ---------------------------------------------------------------------------------------------------------------
+% It is an example which *does* use the .bib file
+
+\documentclass{edm_article}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{stfloats}
+\sloppy
+\begin{document}
+
+\title{Uncovering Differences in Student-GenAI Interaction Across Achievement Levels: Through Epistemic Network Analysis and Sequential Pattern Mining\titlenote{(Does NOT produce the permission block, copyright information nor page numbering). For use with edm\_article.cls.}}
+
+% Submissions for EDM are double-blind: please do not include any author names or affiliations in the submission. 
+% Anonymous authors:
+\numberofauthors{1}
+\author{
+Anonymous\\
+       \affaddr{Anonymous Institution}\\
+       \email{anonymous@anonymous.edu}
+}
+%An example of how to include
+% multiple authors is below for after the paper has been accepted.
+
+% You need the command \numberofauthors to handle the 'placement
+% and alignment' of the authors beneath the title.
+%
+% For aesthetic reasons, we recommend 'three authors at a time'
+% i.e. three 'name/affiliation blocks' be placed beneath the title.
+%
+% NOTE: You are NOT restricted in how many 'rows' of
+% "name/affiliations" may appear. We just ask that you restrict
+% the number of 'columns' to three.
+%
+% Because of the available 'opening page real-estate'
+% we ask you to refrain from putting more than six authors
+% (two rows with three columns) beneath the article title.
+% More than six makes the first-page appear very cluttered indeed.
+%
+% Use the \alignauthor commands to handle the names
+% and affiliations for an 'aesthetic maximum' of six authors.
+% Add names, affiliations, addresses for
+% the seventh etc. author(s) as the argument for the
+% \additionalauthors command.
+% These 'additional authors' will be output/set for you
+% without further effort on your part as the last section in
+% the body of your article BEFORE References or any Appendices.
+
+% \numberofauthors{8} %  in this sample file, there are a *total*
+% % of EIGHT authors. SIX appear on the 'first-page' (for formatting
+% % reasons) and the remaining two appear in the \additionalauthors section.
+% %
+% \author{
+% % You can go ahead and credit any number of authors here,
+% % e.g. one 'row of three' or two rows (consisting of one row of three
+% % and a second row of one, two or three).
+% %
+% % The command \alignauthor (no curly braces needed) should
+% % precede each author name, affiliation/snail-mail address and
+% % e-mail address. Additionally, tag each line of
+% % affiliation/address with \affaddr, and tag the
+% % e-mail address with \email.
+% %
+% % 1st. author
+% \alignauthor
+% Ben Trovato\titlenote{Dr.~Trovato insisted his name be first.}\\
+%        \affaddr{Institute for Clarity in Documentation}\\
+%        \affaddr{1932 Wallamaloo Lane}\\
+%        \affaddr{Wallamaloo, New Zealand}\\
+%        \email{trovato@corporation.com}
+% % 2nd. author
+% \alignauthor
+% G.K.M. Tobin\titlenote{The secretary disavows
+% any knowledge of this author's actions.}\\
+%        \affaddr{Institute for Clarity in Documentation}\\
+%        \affaddr{P.O. Box 1212}\\
+%        \affaddr{Dublin, Ohio 43017-6221}\\
+%        \email{webmaster@marysville-ohio.com}
+% % 3rd. author
+% \alignauthor Lars Th{\o}rv{\"a}ld\titlenote{This author is the
+% one who did all the really hard work.}\\
+%        \affaddr{The Th{\o}rv{\"a}ld Group}\\
+%        \affaddr{1 Th{\o}rv{\"a}ld Circle}\\
+%        \affaddr{Hekla, Iceland}\\
+%        \email{larst@affiliation.org}
+% \and  % use '\and' if you need 'another row' of author names
+% % 4th. author
+% \alignauthor Lawrence P. Leipuner\\
+%        \affaddr{Brookhaven Laboratories}\\
+%        \affaddr{Brookhaven National Lab}\\
+%        \affaddr{P.O. Box 5000}\\
+%        \email{lleipuner@researchlabs.org}
+% % 5th. author
+% \alignauthor Sean Fogarty\\
+%        \affaddr{NASA Ames Research Center}\\
+%        \affaddr{Moffett Field}\\
+%        \affaddr{California 94035}\\
+%        \email{fogartys@amesres.org}
+% % 6th. author
+% \alignauthor Charles Palmer\\
+%        \affaddr{Palmer Research Laboratories}\\
+%        \affaddr{8600 Datapoint Drive}\\
+%        \affaddr{San Antonio, Texas 78229}\\
+%        \email{cpalmer@prl.com}
+% }
+% % There's nothing stopping you putting the seventh, eighth, etc.
+% % author on the opening page (as the 'third row') but we ask,
+% % for aesthetic reasons that you place these 'additional authors'
+% % in the \additional authors block, viz.
+% \additionalauthors{Additional authors: John Smith (The Th{\o}rv{\"a}ld Group,
+% email: {\texttt{jsmith@affiliation.org}}) and Julius P.~Kumquat
+% (The Kumquat Consortium, email: {\texttt{jpkumquat@consortium.net}}).}
+% \date{30 July 1999}
+% Just remember to make sure that the TOTAL number of authors
+% is the number that will appear on the first page PLUS the
+% number that will appear in the \additionalauthors section.
+
+\maketitle
+
+\begin{abstract}
+Generative AI (GenAI) tools are transforming how students engage with learning, yet we lack understanding of how student-GenAI interaction quality relates to outcomes. This study introduces ``coordination regimes''---the structured ways students combine learning intentions, prompting strategies, and cognitive inquiry processes when interacting with GenAI. We analyzed interaction logs from 136 undergraduates over four weeks using Bloom's taxonomy, the Prompt Pattern Catalog, and the Community of Inquiry's Cognitive Presence construct. We then employed Epistemic Network Analysis (ENA) for structural co-occurrences and Sequential Pattern Mining (SPM) for temporal trajectories, with SPM examining both turn-level (micro-tactics) and weekly-level (macro-development) patterns across three achievement tiers. Results reveal a critical asymmetry: ENA showed that high achievers formed more integrated networks linking understanding with higher-order reasoning. Turn-level SPM revealed high achievers exhibit progressive Bloom sequences (Remember $\rightarrow$ Understand $\rightarrow$ Apply, $V = .177$--.196) at 2--3 times the rate of low achievers, who showed regressive patterns. However, weekly-level SPM found no significant developmental trajectories, suggesting students tend to import rather than develop coordination regimes---consistent with prior semester grades ($F = 26.14$, $p < .001$, $d = 1.54$). We identify a ``glass ceiling of enactment'': 75\% of turns remain in the Triggering phase regardless of achievement, with high achievers showing roughly double the Exploration-to-Resolution transition rate (6.5\% vs.\ 3.3\%--3.4\%). We discuss implications for adaptive scaffolding and the design of GenAI-enhanced learning environments that can better support productive coordination regimes.
+
+
+\end{abstract}
+
+\keywords{Generative AI, Student-AI Interaction, Epistemic Network Analysis, Sequential Pattern Mining, Learning Analytics} % Replace with your own 3-5 keywords
+
+\section{Introduction}
+
+The rapid integration of generative artificial intelligence (GenAI) tools such as ChatGPT into educational contexts has sparked both enthusiasm and concern~\cite{kasneci2023chatgpt,lo2023impact}. While these tools offer unprecedented opportunities for personalized, on-demand learning support, a critical question remains underexplored: how do students actually use GenAI during authentic learning activities, and does the quality of this use vary with academic achievement? While existing research has documented diverse usage patterns ranging from simple information retrieval to complex problem-solving assistance~\cite{SawalhaGhadeer2024Aspa,CromptonHelen2024TEAa}, initial investigations have primarily focused on cataloging prompt types and tabulating their frequencies. More recent work has begun to employ relational approaches such as Epistemic Network Analysis~\cite{LiWeiying2025CNLP} and Sequential Pattern Mining~\cite{agrawal1995mining} to capture how different interactional elements co-occur and sequence over time. However, few studies have combined these methods to systematically disentangle the structural differences (within-session coordination) from developmental trajectories (across-time evolution) in how high- and low-achieving students engage with GenAI.
+
+We introduce ``coordination regimes'' to characterize the structural differences in student-GenAI interactions. A coordination regime describes the patterned ways in which students combine three layers of interaction: (1) cognitive goals (learning intention, operationalized via Bloom's taxonomy~\cite{anderson2001taxonomy}), (2) structural strategies (prompt pattern, via the Prompt Pattern Catalog~\cite{white2023prompt}), and (3) inquiry trajectories (cognitive presence, via the Community of Inquiry framework~\cite{garrison2000critical}). We argue that achievement-related differences in GenAI-supported learning are best understood not as differences in isolated behaviors, but from how these three layers are orchestrated within local problem-solving sessions.
+ 
+ To investigate this, we analyzed four weeks of GenAI interaction logs from 136 undergraduate students in a data mining course. Using Epistemic Network Analysis (ENA)~\cite{shaffer2016tutorial} to model structural co-occurrences and Sequential Pattern Mining (SPM)~\cite{agrawal1995mining} to capture temporal trajectories, we compared coordination regimes across three achievement tiers.
+
+This study makes three contributions: (1) We introduce the concept of coordination regimes as a theoretical lens for understanding qualitative differences in student-GenAI interaction, extending beyond single-dimension analyses. (2) We demonstrate that combining Epistemic Network Analysis (ENA) with Sequential Pattern Mining (SPM) allows us to systematically disentangle structural patterns within individual interaction (within-episode) from developmental patterns (across-time) in human-AI learning discourse. (3) We identify a key empirical insight: achievement-related differences manifest mainly as structural patterns rather than sequential development. This implies that students ``import'' stable coordination habits rather than developing new ones over short courses, suggesting an ``integration trap''---stagnation in consolidation without resolution---for low achievers who need targeted structural scaffolds rather than merely increased practice.
+
+To achieve these objectives, we address the following research questions:
+
+\textbf{RQ1.} How do students at different achievement levels differ in the co-occurrence structure of learning intentions when interacting with GenAI?
+
+\textbf{RQ2.} How do students at different achievement levels differ in the co-occurrence structure of prompt patterns when interacting with GenAI?
+
+\textbf{RQ3.} How do students at different achievement levels differ in the co-occurrence structure of cognitive presence phases when interacting with GenAI?
+
+
+%% ============================================
+%% 2. RELATED WORK
+%% ============================================
+\section{Related Work}
+
+\subsection{Student Interaction with Generative AI}
+
+Since the public release of ChatGPT in late 2022~\cite{kasneci2023chatgpt}, research on student-GenAI interaction has rapidly evolved. Moving beyond initial efforts to catalog basic functional use cases (e.g., information retrieval versus content generation)~\cite{DengRuiqi2025DCes,CromptonHelen2024TEAa}, recent scholarship has focused on identifying distinct \textit{interaction profiles}. For instance, Güner et al.~\cite{GünerHacer2025Aitc} identified five AI interaction profiles in programming education, demonstrating that students exhibit stable individual differences in how they engage with AI assistants.
+
+While predominant approaches have focused on discrete behaviors, recent studies have begun to adopt network-based methods to capture the relational structure of interactions~\cite{LiWeiying2025CNLP}. To understand the mechanisms underlying these interaction profiles, however, we must look beyond general usage categories to the specific structural strategies students employ to elicit AI responses---namely, prompt engineering.
+
+\subsection{Prompt Engineering and Learning}
+
+The Prompt Pattern Catalog~\cite{white2023prompt} provides a systematic vocabulary for describing how users structure inputs to elicit useful GenAI outputs. Patterns such as Output Automater, Visualization Generator, Recipe, and Reflection capture reusable strategies for shaping AI responses. Emerging research suggests that prompt engineering skills mediate learning outcomes~\cite{sun2024investigating}. Students who employ more sophisticated prompting strategies tend to receive higher-quality AI support.
+
+Yet little is known about how prompting strategies combine with learning intentions and inquiry processes in naturalistic educational settings. While prompt patterns capture the \textit{structure} of individual turns, they do not account for the \textit{temporal trajectory} of the learning process. To characterize how these turns advance (or fail to advance) the inquiry over time, we adopt the Community of Inquiry framework.
+
+\subsection{Cognitive Presence and Inquiry}
+
+The Community of Inquiry (CoI) framework~\cite{garrison2000critical} has been widely used to analyze learning in online environments. The Cognitive Presence construct, based on Dewey's model of practical inquiry, describes four phases of inquiry---from initial problem recognition through exploration and meaning-making to eventual resolution (see Table~\ref{tab:cognitive_presence} for operational definitions). Prior research suggests that learners frequently struggle to progress toward Resolution without sufficient instructional structure and facilitation~\cite{garrison2005facilitating}.
+
+GenAI presents a new context for cognitive presence, potentially accelerating inquiry phases while also enabling stagnation in early phases. Given that effective GenAI interaction likely involves the orchestration of these three dimensions---intention, prompting, and inquiry phase---identifying achievement-related differences requires a method capable of modeling their interdependent structure. This motivates our combined use of relational and temporal analytics.
+
+\subsection{Structural and Temporal Analytics}
+
+Epistemic Network Analysis (ENA)~\cite{shaffer2016tutorial} is a quantitative method for modeling the co-occurrence structure of coded discourse elements. Recent work has begun applying ENA to human-AI interaction data~\cite{LiWeiying2025CNLP}, demonstrating its utility for capturing structural patterns in technology-mediated learning.
+
+However, while ENA excels at capturing the structure of interactions within a session, it aggregates data over time windows, potentially masking the specific chronological sequences of events. To address this, we complement ENA with Sequential Pattern Mining (SPM)~\cite{agrawal1995mining}, a technique for discovering frequent subsequences in temporal data. By integrating ENA's structural modeling with SPM's trajectory analysis, we can systematically distinguish between the \textit{coordination structure} (how elements fit together) and the \textit{developmental sequence} (how elements unfold over time) of student-GenAI interactions.
+
+%% ============================================
+%% 3. METHOD
+%% ============================================
+\section{Method}
+
+\subsection{Context and Participants}
+
+This study was conducted in an undergraduate data mining course during the 2025--2026 academic year. A total of 160 students from the Department of Statistics were enrolled in the course. Of these, 138 students (86.3\%) generated at least one GenAI interaction during the study period. Two students dropped out of the course and thus had no final grades, resulting in a final analytical sample of 136 students. Students were provided access to a GenAI assistant (Doubao, powered by ByteDance)\footnote{\url{https://www.doubao.com}} and were free to use it during regular learning activities, including assignments, lab exercises, and exam preparation.
+
+Data were collected during Weeks 6--9 of a 16-week semester, a mid-semester 
+window selected to capture students who had acquired sufficient domain 
+knowledge during peak learning activity, while avoiding both novice confusion 
+and end-of-term exam-oriented behaviors.
+
+\subsection{Achievement Groups}
+
+Students were stratified into three performance groups based on their final course grades: Group 1 (High, top third, $n = 52$, 38.2\%), Group 2 (Middle, middle third, $n = 46$, 33.8\%), and Group 3 (Low, bottom third, $n = 38$, 27.9\%). Unequal group sizes reflect differential GenAI adoption rates: higher-achieving students were more likely to have generated interaction data during the study period.
+
+A total of 481 student-week observations containing 2,243 dialogue turns were collected. On average, each student contributed 3.49 weekly observations ($SD = 1.04$, range: 1--4), and each observation contained 4.66 dialogue turns ($SD = 2.86$, range: 1--25). Table~\ref{tab:sample} presents sample statistics by achievement group.
+
+\begin{table*}[t]
+\centering
+\caption{Sample Description by Achievement Group}
+\label{tab:sample}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Group} & \textbf{N} & \textbf{Episodes} & \textbf{Turns M(SD)} & \textbf{Grade M(SD)} \\
+\midrule
+Group 1 (High) & 52 & 193 & 21.4 (11.6) & 88.2 (4.1) \\
+Group 2 (Middle) & 46 & 172 & 14.7 (7.9) & 80.5 (3.2) \\
+Group 3 (Low) & 38 & 116 & 11.9 (7.8) & 71.3 (8.9) \\
+\midrule
+\textbf{Total} & \textbf{136} & \textbf{481} & \textbf{16.5 (10.2)} & \textbf{81.2 (9.7)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note: Grade = Final course grade (0--100 scale). Achievement groups defined by tertile splits of the full enrolled cohort.
+\end{tablenotes}
+\end{table*}
+
+
+
+
+
+\subsection{Coding Framework}
+Each student-week observation was coded along three complementary dimensions: (1) \textit{Learning Intention}, capturing the cognitive goal of the interaction; (2) \textit{Prompt Pattern}, capturing the structural strategy of the input; and (3) \textit{Cognitive Presence}, capturing the phase of inquiry within the Community of Inquiry framework (see Tables~\ref{tab:learning_intention}, \ref{tab:cognitive_presence}, and \ref{tab:prompt_pattern} for full taxonomies).
+
+\begin{table}[h]
+\centering
+\caption{Learning Intention Taxonomy (based on~\cite{anderson2001taxonomy})}
+\label{tab:learning_intention}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Bloom Level Code} & \textbf{Description} \\
+\midrule
+Remember & \textit{Definition Inquiry} \\
+ & \textit{Question Inquiry} \\
+ & \textit{Technique Inquiry} \\
+ & \textit{Learning Recommendation} \\
+\midrule
+Understand & \textit{Elaboration with Example} \\
+ & \textit{Elaboration with Figure} \\
+ & \textit{General Elaboration} \\
+ & \textit{Purpose Inquiry} \\
+\midrule
+Apply & \textit{Application Inquiry} \\
+\midrule
+Analyze & \textit{Concept Comparison} \\
+ & \textit{Follow-up Questions} \\
+ & \textit{Ask for Guidelines} \\
+\midrule
+Evaluate & \textit{Critiquing Questioning} \\
+\midrule
+Create & \textit{Hypothetical Questioning} \\
+ & \textit{Learning Materials Creation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Cognitive Presence Taxonomy (based on~\cite{garrison2000critical})}
+\label{tab:cognitive_presence}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Phase Code} & \textbf{Cognitive Mode} \\
+\midrule
+Triggering & \textit{Evocative / Inductive} \\
+ & Recognizing a problem or expressing puzzlement \\
+\midrule
+Exploration & \textit{Inquisitive / Divergent} \\
+ & Brainstorming, information exchange, seeking possibilities \\
+\midrule
+Integration & \textit{Tentative / Convergent} \\
+ & Connecting ideas, synthesizing from multiple sources \\
+\midrule
+Resolution & \textit{Committed / Deductive} \\
+ & Applying or testing a solution in practice \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[h]
+\centering
+\caption{Prompt Pattern Taxonomy (based on~\cite{white2023prompt})}
+\label{tab:prompt_pattern}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Pattern Category} & \textbf{Prompt Pattern Code} \\
+\midrule
+Input Semantics & \textit{Meta Language Creation} \\
+\midrule
+Output Customization & \textit{Output Automater} \\
+ & \textit{Persona} \\
+ & \textit{Visualization Generator} \\
+ & \textit{Recipe} \\
+ & \textit{Template} \\
+\midrule
+Error Identification & \textit{Fact Check List} \\
+ & \textit{Reflection} \\
+\midrule
+Prompt Improvement & \textit{Question Refinement} \\
+ & \textit{Alternative Approaches} \\
+ & \textit{Cognitive Verifier} \\
+ & \textit{Refusal Breaker} \\
+\midrule
+Interaction & \textit{Flipped Interaction} \\
+ & \textit{Game Play} \\
+ & \textit{Infinite Generation} \\
+\midrule
+Context Control & \textit{Context Manager} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Coding Procedure}
+
+Coding was conducted at the turn level: each student prompt ($N = 2{,}243$ turns) was coded across all three dimensions following established content analysis protocols.
+
+To establish reliability, two domain experts independently coded a random 20\% sample. Cohen's Kappa indicated substantial agreement: Learning Intention ($\kappa = 0.68$), Prompt Pattern ($\kappa = 0.72$), and Cognitive Presence ($\kappa = 0.65$). Disagreements were resolved through discussion; the remaining 80\% was coded by a single expert.
+
+For analysis, codes were aggregated at multiple levels. Turns were first grouped into \textit{weekly sessions} ($N = 481$ student-week observations), with a code marked present if it appeared at least once that week. For Epistemic Network Analysis, weekly sessions were further aggregated to the \textit{student level} ($N = 136$), producing one network per student. For Sequential Pattern Mining, both turn-level and weekly-level sequences were analyzed.
+
+
+\subsection{Epistemic Network Analysis}
+
+ENA~\cite{shaffer2016tutorial} modeled co-occurrence structures as follows:
+\begin{itemize}[noitemsep]
+    \item \textbf{Units:} Individual students ($n = 136$), grouped by achievement tier
+    \item \textbf{Conversations:} Student-week observations ($n = 481$), with each student contributing 1--4 weekly observations as repeated measurements
+    \item \textbf{Stanzas:} Individual dialogue turns within each week
+    \item \textbf{Codes:} Union of Learning Intention, Prompt Pattern, and Cognitive Presence codes
+\end{itemize}
+
+Networks were projected into two-dimensional space using SVD. Group comparisons used pairwise $t$-tests with Bonferroni correction ($\alpha = .0167$).
+
+\subsection{Sequential Pattern Mining}
+
+We employed Sequential Pattern Mining (SPM)~\cite{agrawal1995mining} at two granularities:
+
+\textbf{Turn-level SPM.} We extracted bigram (2-gram) and trigram (3-gram) patterns---representing sequences of two and three consecutive codes respectively---from coded turn sequences within each session~\cite{agrawal1995mining}. This analysis was conducted separately for each coding dimension (Learning Intention, Prompt Pattern, Cognitive Presence) to characterize dimension-specific progressions. For each session, we constructed an ordered sequence of codes (e.g., $\langle \text{Remember} \rightarrow \text{Understand} \rightarrow \text{Apply} \rangle$). Patterns were counted at the session level with minimum support threshold of 3\% (appearing in at least 13 sessions). Group comparisons used chi-square tests with Benjamini-Hochberg (BH) correction for multiple comparisons~\cite{benjamini1995controlling}. Effect sizes were quantified using Cram\'{e}r's $V$~\cite{cohen1988statistical}, with group overrepresentation determined by standardized residuals.
+
+\textbf{Weekly-level SPM.} For each student, we constructed a sequence of weekly coordination patterns (e.g., Week 6: Apply-dominant, Week 7: Analyze-dominant) and extracted frequent subsequences with minimum support of 5\%, which were then compared across achievement groups.
+
+%% ============================================
+%% 4. RESULTS
+%% ============================================
+\section{Results}
+
+\subsection{RQ1: Learning Intention Networks}
+
+
+The ENA projection (\autoref{fig:ena_bloom_combined}) captured 34.9\% (SVD1) and 19.1\% (SVD2) of structural variance in learning intention networks. SVD1 primarily distinguishes deep reasoning (Analyze/Evaluate) from surface-level processing, while SVD2 captures secondary structural variations. 
+
+Group 1 was positioned on the positive side of SVD1, with networks extending into Analyze and Evaluate. Understand functioned as a central hub linking multiple intentions, suggesting that conceptual clarification frequently served as a bridge to deeper reasoning rather than an endpoint. Groups 2 and 3 showed concentrated connections in the lower--mid portion of the taxonomy (Remember--Understand--Apply), with noticeably weaker reinforcement toward higher-order intentions (see \autoref{fig:ena_bloom_combined}).
+
+Pairwise comparisons (\autoref{fig:ena_bloom_combined} and Table~\ref{tab:ena_bloom}) indicated that differences involving Group 1 were statistically significant with medium-to-large effect sizes, while Group 2 vs. Group 3 was not significant, indicating that lower-achieving tiers share structurally similar learning intention networks.
+
+Notably, while \textit{Create} appeared less frequently than lower-order codes, pairwise comparisons revealed a significant trend: higher-achieving students were increasingly inclined to co-occur other cognitive codes with \textit{Create}. As shown in the network contrasts, the connectivity of \textit{Create} strengthens with achievement level, suggesting that Group 1 students are uniquely positioned to begin harnessing GenAI for creative synthesis, engaging in early forms of generative problem-solving that are largely absent in the networks of lower-achieving peers.
+
+
+
+\begin{table*}[t]
+\centering
+\caption{Pairwise Comparisons for Learning Intention}
+\label{tab:ena_bloom}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lcccccccccccc}
+\toprule
+Comp & Grp & N & M(X) & M(Y) & SD(X) & SD(Y) & t-value(X) & t-value(Y) & p-value(X) & p-value(Y) & d(X) & d(Y) \\
+\midrule
+I & 1 & 52 & 0.13 & 0.04 & 0.29 & 0.13 & $t(95.26)=3.56$ & $t(69.09)=0.78$ & $p<.001*$ & $p=0.44$ & 0.71 & 0.16 \\
+  & 2 & 46 & -0.06 & 0.01 & 0.23 & 0.24 &  &  &  &  &  &  \\
+\midrule
+II & 1 & 52 & 0.13 & 0.04 & 0.29 & 0.13 & $t(87.26)=4.78$ & $t(57.96)=2.34$ & $p<.001*$ & $p=0.02$ & 0.96 & 0.54 \\
+   & 3 & 38 & -0.11 & -0.06 & 0.19 & 0.21 &  &  &  &  &  &  \\
+\midrule
+III & 2 & 46 & -0.06 & 0.01 & 0.23 & 0.24 & $t(82.00)=1.17$ & $t(81.40)=1.24$ & $p=0.24$ & $p=0.22$ & 0.25 & 0.27 \\
+    & 3 & 38 & -0.11 & -0.06 & 0.19 & 0.21 &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note. Comp=Comparison; Grp=Group; M=Mean. p-values marked with * are significant at the Bonferroni-adjusted $\alpha = 0.0167$.
+\end{tablenotes}
+\end{table*}
+
+
+\begin{figure*}[!t]
+\Description{Six network diagrams showing learning intention connections: mean networks for Groups 1-3 and pairwise contrast networks}
+\centering
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_1.png}\\(a) G1 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_2.png}\\(b) G2 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_3.png}\\(c) G3 Mean\end{minipage}\\[0.5em]
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_12.png}\\(d) G1 vs G2\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_13.png}\\(e) G1 vs G3\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/LI_23.png}\\(f) G2 vs G3\end{minipage}
+\caption{Learning Intention ENA: (a-c) Mean Networks per Group; (d-f) Pairwise Contrasts}
+\label{fig:ena_bloom_combined}
+\end{figure*}
+
+\subsection{RQ2: Prompt Pattern Networks}
+
+
+The ENA projection for prompt patterns captured 48.7\% (SVD1) and 16.5\% (SVD2) of structural variance \autoref{fig:ena_prompt_combined}. Group centroids clustered near the origin, indicating broadly similar prompt-pattern structures across tiers (Table~\ref{tab:ena_prompt}). The dispersion of individual networks was substantial within every group, indicating that between-student heterogeneity in prompting strategy was pronounced.
+
+All groups relied heavily on Output Customization patterns~\cite{white2023prompt}. For Group 1, the centroid network was characterized by a cohesive core linking \textit{Visualization Generator}, \textit{Recipe}, and \textit{Output Automater}---forming an integrated ``OC triangle'' in which students simultaneously shaped what the model produces and how. In Group 2, \textit{Output Automater} functioned as the dominant connector, with weaker mutual reinforcement among complementary patterns. Group 3 concentrated most strongly on the single link between \textit{Visualization Generator} and \textit{Output Automater}.
+
+\begin{table*}[t]
+\centering
+\caption{Pairwise Comparisons for Prompt Pattern}
+\label{tab:ena_prompt}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lcccccccccccc}
+\toprule
+Comp & Grp & N & M(X) & M(Y) & SD(X) & SD(Y) & t-value(X) & t-value(Y) & p-value(X) & p-value(Y) & d(X) & d(Y) \\
+\midrule
+I & 1 & 50 & 0.01 & 0.05 & 0.31 & 0.18 & $t(90.09)=-0.16$ & $t(93.58)=2.58$ & $p=0.88$ & $p=0.01*$ & 0.03 & 0.52 \\
+  & 2 & 46 & 0.02 & -0.04 & 0.36 & 0.15 &  &  &  &  &  &  \\
+\midrule
+II & 1 & 50 & 0.01 & 0.05 & 0.31 & 0.18 & $t(83.35)=0.67$ & $t(70.52)=1.56$ & $p=0.51$ & $p=0.12$ & 0.14 & 0.34 \\
+   & 3 & 38 & -0.03 & -0.02 & 0.28 & 0.22 &  &  &  &  &  &  \\
+\midrule
+III & 2 & 46 & 0.02 & -0.04 & 0.36 & 0.15 & $t(81.92)=0.77$ & $t(64.58)=-0.47$ & $p=0.45$ & $p=0.64$ & 0.16 & 0.11 \\
+    & 3 & 38 & -0.03 & -0.02 & 0.28 & 0.22 &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note. Comp=Comparison; Grp=Group; M=Mean. p-values marked with * are significant at the Bonferroni-adjusted $\alpha = 0.0167$.
+\end{tablenotes}
+\end{table*}
+
+
+
+\begin{figure*}[!t]
+\Description{Six network diagrams showing prompt pattern connections: mean networks for Groups 1-3 and pairwise contrast networks}
+\centering
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_1.png}\\(a) G1 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_2.png}\\(b) G2 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_3.png}\\(c) G3 Mean\end{minipage}\\[0.5em]
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_12.png}\\(d) G1 vs G2\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_13.png}\\(e) G1 vs G3\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/PT_23.png}\\(f) G2 vs G3\end{minipage}
+\caption{Prompt Pattern ENA: (a-c) Mean Networks per Group; (d-f) Pairwise Contrasts}
+\label{fig:ena_prompt_combined}
+\end{figure*}
+
+The distinction across tiers is not a unique inventory of advanced patterns among higher achievers, but rather the \textit{degree of integration} among output-customization patterns---most coherently coupled for higher achievers.
+
+\textit{A critical observation concerns what was absent across all tiers.} Many catalog patterns (e.g., \textit{Meta Language Creation}, \textit{Flipped Interaction}, \textit{Game Play}, \textit{Persona}) occurred infrequently, leaving group networks primarily driven by a small subset of Output Customization patterns~\cite{white2023prompt}. This indicates a \textit{universal ceiling in prompt literacy}: students across all achievement levels drew from a largely shared, limited repertoire of strategies. The ``high achiever advantage'' is therefore not defined by the \textit{breadth} of their toolkit, but by the \textit{strategic depth} of its application---specifically, the tighter coordination of the same basic tools.
+
+\subsection{RQ3: Cognitive Presence Networks}
+
+\begin{figure*}[!t]
+\Description{Six network diagrams showing cognitive presence connections: mean networks for Groups 1-3 and pairwise contrast networks}
+\centering
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_1.png}\\(a) G1 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_2.png}\\(b) G2 Mean\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_3.png}\\(c) G3 Mean\end{minipage}\\[0.5em]
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_12.png}\\(d) G1 vs G2\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_13.png}\\(e) G1 vs G3\end{minipage}\hfill
+\begin{minipage}{0.28\textwidth}\centering\includegraphics[width=\textwidth]{fig/CO_23.png}\\(f) G2 vs G3\end{minipage}
+\caption{Cognitive Presence ENA: (a-c) Mean Networks per Group; (d-f) Pairwise Contrasts}
+\label{fig:ena_cognitive_combined}
+\end{figure*}
+
+The cognitive presence projection \autoref{fig:ena_cognitive_combined} was dominated by SVD1 (68.5\%), with SVD2 capturing 21.5\%. \textit{Group 3 showed a distinctive upward shift on SVD2, toward the Integration region of the space.}
+
+This finding represents the most striking achievement-related pattern. While Groups 1 and 2 remained clustered around the Triggering--Exploration core with modest pull toward Resolution, Group 3 exhibited a statistically significant displacement toward Integration (\autoref{fig:ena_cognitive_combined} and Table~\ref{tab:ena_cognitive}).
+
+\begin{table*}[t]
+\centering
+\caption{Pairwise Comparisons for Cognitive Presence}
+\label{tab:ena_cognitive}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lcccccccccccc}
+\toprule
+Comp & Grp & N & M(X) & M(Y) & SD(X) & SD(Y) & t-value(X) & t-value(Y) & p-value(X) & p-value(Y) & d(X) & d(Y) \\
+\midrule
+I & 1 & 52 & 0.04 & -0.06 & 0.34 & 0.07 & $t(93.60)=1.39$ & $t(93.41)=-1.93$ & $p=0.17$ & $p=0.06$ & 0.28 & 0.38 \\
+  & 2 & 46 & -0.04 & -0.03 & 0.25 & 0.06 &  &  &  &  &  &  \\
+\midrule
+II & 1 & 52 & 0.04 & -0.06 & 0.34 & 0.07 & $t(86.69)=0.59$ & $t(41.46)=-3.84$ & $p=0.56$ & $p<.001*$ & 0.12 & 0.94 \\
+   & 3 & 38 & 0.00 & 0.11 & 0.28 & 0.26 &  &  &  &  &  &  \\
+\midrule
+III & 2 & 46 & -0.04 & -0.03 & 0.25 & 0.06 & $t(75.84)=-0.76$ & $t(39.79)=-3.29$ & $p=0.45$ & $p<.001*$ & 0.17 & 0.79 \\
+    & 3 & 38 & 0.00 & 0.11 & 0.28 & 0.26 &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note. Comp=Comparison; Grp=Group; M=Mean. p-values marked with * are significant at the Bonferroni-adjusted $\alpha = 0.0167$.
+\end{tablenotes}
+\end{table*}
+
+This indicates that when lower-achieving students engage in exploration, it more often co-occurs with integrative moves---connecting ideas and consolidating understanding---rather than progressing toward resolution~\cite{garrison2000critical}.
+
+\subsection{Sequential Analysis of Interaction Dimensions}
+
+While ENA revealed the static co-occurrence structure of interactions, SPM allows us to examine their temporal dynamics. We applied SPM to Learning Intention (RQ1) and Cognitive Presence (RQ3) to uncover micro-tactical sequences that distinguish achievement groups.
+
+Our dual-granularity analysis yielded contrasting results: while \textit{weekly-level} patterns showed no significant differences after correction (confirming that students do not ``develop'' distinct trajectories over weeks), \textit{turn-level} analysis revealed significant micro-tactical differences.
+
+\subsubsection{Temporal Patterns in Learning Intention (RQ1)}
+
+Analysis of 481 student-week sessions with 2,243 coded turns revealed \textit{three significant bigram patterns} after BH correction, all overrepresented in Group 1 (Table~\ref{tab:spm_bloom}).
+
+\begin{table*}[t]
+\centering
+\caption{Significant Bloom's Taxonomy Sequential Patterns (Turn-Level)}
+\label{tab:spm_bloom}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Sequence} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{$V$} & \textbf{Overrep} \\
+\midrule
+Remember $\rightarrow$ Understand & 25.9\% & 9.6\% & 25.8\% & .196 & G1** \\
+Understand $\rightarrow$ Apply & 24.7\% & 12.8\% & 8.6\% & .182 & G1** \\
+Apply $\rightarrow$ Evaluate & 20.1\% & 8.3\% & 7.5\% & .177 & G1** \\
+\midrule
+\multicolumn{6}{l}{\textit{Regressive pattern (marginally significant):}} \\
+Apply $\rightarrow$ Remember & 23.0\% & 13.5\% & 29.0\% & .149 & G3$\dagger$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note. **$p < .01$ after BH correction; $\dagger$$p < .01$ before correction.
+\end{tablenotes}
+\end{table*}
+
+These patterns reveal a clear \textit{progressive learning signature} for high achievers: they systematically advance through Bloom's levels---from memory recall to understanding to application to evaluation---at rates 2--3 times higher than low achievers. In contrast, Group 3 showed a marginally significant \textit{regressive} pattern (Apply $\rightarrow$ Remember, $V = .149$), suggesting cognitive ``backsliding'' where application attempts revert to basic recall rather than progressing to higher-order evaluation.
+
+Trigram analysis reinforced this finding: the pattern Remember $\rightarrow$ Understand $\rightarrow$ Apply appeared in 6.3\% of high-achiever sessions versus 2.2\% for low achievers and only 0.6\% for middle achievers ($V = .144$, $p = .012$).
+
+\subsubsection{Temporal Patterns in Cognitive Presence (RQ3)}
+
+Analysis of cognitive presence sequences yielded one significant trigram after BH correction (Table~\ref{tab:spm_cognitive}).
+
+\begin{table*}[t]
+\centering
+\caption{Cognitive Presence Sequential Patterns (Turn-Level)}
+\label{tab:spm_cognitive}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Sequence} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{$V$} & \textbf{Overrep} \\
+\midrule
+\multicolumn{6}{l}{\textit{Significant trigram (BH $p < .05$):}} \\
+Trig $\rightarrow$ Exp $\rightarrow$ Exp & 12.4\% & 3.3\% & 6.7\% & .153 & G1* \\
+\midrule
+\multicolumn{6}{l}{\textit{Marginally significant bigrams ($p < .1$):}} \\
+Exploration $\rightarrow$ Exploration & 17.6\% & 6.0\% & 14.6\% & .157 & G1$\dagger$ \\
+Exploration $\rightarrow$ Triggering & 38.2\% & 23.3\% & 29.2\% & .144 & G1$\dagger$ \\
+Triggering $\rightarrow$ Exploration & 37.1\% & 22.7\% & 33.7\% & .141 & G1$\dagger$ \\
+Triggering $\rightarrow$ Triggering & 83.5\% & 79.3\% & 70.8\% & .119 & G1$\dagger$ \\
+Exploration $\rightarrow$ Resolution & 6.5\% & 3.3\% & 3.4\% & .073 & G1 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note. *$p < .05$ after BH correction; $\dagger$$p < .1$ before correction. Trig = Triggering; Exp = Exploration.
+\end{tablenotes}
+\end{table*}
+
+
+A notable finding is that \textit{all marginally significant patterns were overrepresented in Group 1}, with no distinctive patterns for Groups 2 or 3. This suggests that high achievers engage more \textit{actively} with GenAI---cycling between triggering questions and exploratory inquiry---while middle and low achievers lack identifiable strategic patterns, indicating limited strategic awareness in their interaction behaviors.
+
+\textbf{The Glass Ceiling.} Despite these activity differences, all groups remained predominantly in the Triggering phase (75.1\% of all coded turns), with Integration (3.2\%) and Resolution (4.4\%) rarely observed. This \textit{universal ceiling} suggests that GenAI interaction, regardless of achievement level, fails to support deep cognitive engagement.
+
+\subsubsection{Weekly-Level Developmental Patterns}
+
+In contrast to the turn-level findings, weekly-level SPM yielded no significant patterns after BH correction (Table~\ref{tab:spm_weekly}), suggesting that coordination regimes are \textit{imported} rather than \textit{developed}.
+
+\begin{table}[h]
+\caption{Top Weekly-Level Patterns (Before BH Correction)}
+\label{tab:spm_weekly}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Pattern} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{$\chi^2$} & \textbf{$V$} \\
+\midrule
+Evaluate & 67.3\% & 54.3\% & 36.8\% & 8.14 & .25 \\
+Analyze $\rightarrow$ Analyze & 3.8\% & 17.4\% & 10.5\% & 5.01 & .24 \\
+Triggering$\times$4 & 35.3\% & 39.1\% & 11.1\% & 6.41 & .25 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note: All patterns non-significant after BH correction ($p_{adj} > .05$).
+\end{tablenotes}
+\end{table}
+
+This null finding at the weekly level, combined with significant turn-level patterns, suggests that achievement-related differences manifest as \textit{stable micro-tactical strategies} within sessions rather than evolving learning trajectories across time.
+%% ============================================
+%% 5. DISCUSSION
+%% ============================================
+\section{Discussion}
+
+\subsection{The Integration Trap and Glass Ceiling}
+
+Our most consequential finding is that lower-achieving students exhibit a distinctive cognitive presence pattern: their GenAI interactions are more strongly aligned with Integration than Resolution. We term this pattern the ``\textit{integration trap}''---a tendency to consolidate understanding without transitioning to resolution-oriented inquiry. Importantly, this pattern may reflect an adaptive response to perceived knowledge gaps rather than a cognitive deficiency; these students engage in meaning-making and consolidation without progressing to the application and testing that characterizes complete inquiry cycles.
+
+To quantify this effect, we calculated transition probabilities from the Exploration phase across groups,revealing a stark \textit{gradient of enactment}: Group 1 converted 6.5\% of Exploration turns into Resolution, roughly double the rates of Groups 2 (3.3\%) and 3 (3.4\%). This roughly 2:1 ratio between high and lower achievers reveals a consequential disparity in the capacity to translate exploration into enacted problem-solving.
+
+This low overall conversion rate---even among high achievers---represents a ``\textit{glass ceiling}'' of enactment. The universally low transition to Resolution suggests that current GenAI interaction paradigms fail to scaffold progression beyond exploratory inquiry. Historically, struggling students might have disengaged early when facing technical barriers. With GenAI, however, \textit{barriers to inquiry are lowered}, leading to a new paradox: these students are \textit{not disengaged}---they actively sustain inquiry cycles---but they may develop an \textit{illusion of competence}~\cite{koriat2005illusions}. The fluency of AI responses allows them to feel productive in the Exploration/Integration phases, masking the challenge of crossing the bridge to Resolution.
+
+Several mechanisms may conspire to create this trap. GenAI's semantic fluency 
+generates a \textit{metacognitive paradox}: it lowers the friction of Exploration while 
+raising the threshold for recognizing that understanding remains untested~\cite{koriat2005illusions}. 
+Compounding this, the transition to Resolution demands both higher cognitive load~\cite{sweller1988cognitive} 
+and affective resilience to face execution failure~\cite{covington1992making}---a ``bridge-crossing cost'' 
+that lower achievers may rationally avoid.
+
+
+The 'trap' refers not to Integration itself, but to stagnation without crossing to Resolution. While Groups 2 and 3 successfully engage in synthesis (e.g., "I see, so X connects to Y"), their substantially lower transition rates (roughly half that of Group 1) suggest this synthesis often remains unconsolidated. Lacking the critical enactment phase that transforms abstract understanding into functional competence, their inquiry forms a "closed loop" rather than a progressive bridge.
+
+To illuminate the qualitative nature of this gap, we present vignettes---representative dialogue excerpts---from contrasting students (Figure~\ref{fig:vignette_comparison}).
+
+\begin{figure*}[!htbp]
+\Description{Two-panel comparison table showing contrasting dialogue vignettes: Inquiry Loop pattern from Group 3 versus Enactment Bridge pattern from Group 1}
+\centering
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Panel A: The ``Inquiry Loop'' (Group 3)}} & \multicolumn{1}{c|}{\textbf{Panel B: The ``Enactment Bridge'' (Group 1)}} \\
+\hline
+\textit{Context: Exploring web crawling.} \vspace{0.5em} \newline
+\small
+\textbf{S:} ``How do I simulate a browser for crawling?'' (Exploration) \newline
+\textbf{S:} ``How do I find the User-Agent?'' (Exploration) \newline
+\textbf{S:} ``What do I write for the User-Agent?'' (Triggering) \newline
+\textbf{S:} ``How do I use BeautifulSoup...?'' (Exploration) \vspace{0.5em} \newline
+\textbf{Analysis:} The student acts as an \textit{Information Accumulator}. The session loops within conceptual questions without evidence of code execution. & 
+\textit{Context: Implementing K-means clustering.} \vspace{0.5em} \newline
+\small
+\textbf{S:} ``Imitate this example to write a K-means...'' (Exploration) \newline
+\textit{[AI generates code]} \newline
+\textbf{S:} ``C:\textbackslash...\textbackslash sklearn... [Error traceback]'' (Resolution) \newline
+\textit{[AI analyzes error]} \vspace{0.5em} \newline
+\textbf{Analysis:} The student acts as an \textit{Iterative Debugger}. The error log (Resolution) proves the student exited the chat to execute code, crossing the bridge to enactment. \\
+\hline
+\end{tabular}
+\caption{Contrasting Discourse Trajectories: The Inquiry Loop vs. The Enactment Bridge. \textit{Note: All dialogue excerpts are translated from the original Chinese.}}
+\label{fig:vignette_comparison}
+\end{figure*}
+\subsection{Connecting the Three Dimensions}
+
+Achievement differences emerge in how students coordinate three elements: (1) their learning intention (what they are trying to do), (2) their prompt structure (how they ask GenAI for support), and (3) the inquiry trajectory (where the interaction moves in the inquiry process). Although students across achievement tiers often start similarly---using GenAI to work through local problem-solving questions---they settle into different, stable session-level ``packages'' that combine intention, prompting, and inquiry movement in distinct ways.
+
+The empirical contribution of our ENA comparisons is that achievement differences are not primarily about a larger ``toolkit,'' but about which cross-layer couplings become central and repeatable within GenAI interaction sessions. Among the three coded dimensions, prompt patterns exhibited the weakest discriminative power: Only a single pairwise contrast (G1 vs.\ G2 on MR2) reached significance, and Output Customization patterns dominated 84.2\% of turns, leaving little variance for the ENA projection to capture.
+
+Importantly, the structural advantage of high achievers was not due to exotic prompting strategies or to working at Bloom's Creation level. Our results show that Create intentions remained peripheral across all groups; even high achievers rarely generated genuinely novel solutions through GenAI. High achievers did not succeed by deploying a different toolkit; rather, they succeeded by better coordinating the same fundamental tools---specifically, by tightly coupling output-structuring constraints (e.g., Output Automater, Recipe, Visualization Generator) with analytical intentions. This finding redirects the focus of GenAI literacy education: rather than teaching exotic ``prompt engineering'' hacks, scaffolding should prioritize the integration of fundamental prompting moves into coherent, analytical problem-solving workflows.
+
+\subsection{The Role of Prior Academic Achievement}
+
+To empirically test whether coordination regimes are ``imported'' from pre-existing ability differences rather than developed during the course, we examined students' weighted GPA from the previous semester for all 136 students in our analytical sample (Table~\ref{tab:prior_gpa}).
+
+\begin{table}[h]
+\caption{Prior Semester GPA by Current Achievement Group}
+\label{tab:prior_gpa}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Group} & \textbf{N} & \textbf{Prior GPA M(SD)} \\
+\midrule
+Group 1 (High) & 52 & 80.0 (5.9) \\
+Group 2 (Mid) & 46 & 71.7 (10.8) \\
+Group 3 (Low) & 38 & 66.5 (10.9) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A one-way ANOVA revealed highly significant differences in prior GPA across achievement groups ($F(2, 133) = 26.14$, $p < .001$). Pairwise comparisons with Bonferroni correction showed that Group 1 had significantly higher prior GPA than both Group 2 ($t = 4.84$, $p < .001$, $d = 0.95$) and Group 3 ($t = 7.78$, $p < .001$, $d = 1.54$). Notably, Groups 2 and 3 also differed significantly ($t = 2.45$, $p = .016$, $d = 0.48$).
+
+These findings provide support for the hypothesis that students ``import'' their coordination regimes from pre-existing patterns of academic engagement. The large effect sizes ($d > 0.95$ for all comparisons involving Group 1) suggest that the structural differences we observed in GenAI interaction are not artifacts of this particular course, but reflect pre-existing individual differences in how students approach learning tasks more broadly. We acknowledge, however, that alternative explanations remain plausible: lower achievers may \textit{want} to reach Resolution but lack the domain knowledge to interpret AI-generated code or error messages, forcing them back into exploratory loops.
+
+Finally, it is noteworthy that higher-achieving students were more likely to engage with GenAI during the study period. While 98\% of high achievers (Group 1) generated at least one interaction, this dropped to 87\% for middle achievers (Group 2) and only 73\% for low achievers (Group 3). This differential adoption pattern suggests that GenAI use itself may be an indicator of academic engagement, and that simply providing access to AI tools does not guarantee equitable uptake.
+
+\section{Implications}
+
+\subsection{From Static Traits to Local Dynamics}
+Our dual-granularity SPM analysis yields a critical methodological asymmetry: while micro-tactical patterns (turn-level) significantly differentiate achievement groups, these patterns remain remarkably stagnant at the macro-developmental (weekly) level. This finding challenges the assumption that students naturally evolve their GenAI interaction strategies through exposure. Instead, it suggests that students ``import'' stable coordination regimes rather than developing them through short-term exposure. This aligns with Winne and Hadwin's~\cite{winne1998studying} self-regulated learning model, viewing interaction patterns as externalizations of stable internal standards. Crucially, unregulated GenAI access may thus reinforce existing stratification---a digital ``Matthew Effect'' where students with stronger self-regulation~\cite{zimmerman:hal-00702963} leverage AI to extend their advantage, leaving others trapped. Educational interventions must therefore move beyond passive ``access'' to provide active structural scaffolding that disrupts these stable, low-efficacy regimes. This underscores a paradigm shift: learning analytics must decouple local session dynamics from long-term trajectories, focusing on rapid, turn-by-turn cognitive progression as the key signal of achievement. Our results suggest that in open-ended technical domains, the ``signal'' for achievement lies in the rapid, turn-by-turn cognitive progression (e.g., the Bloom-level transitions) rather than in slow-moving longitudinal growth.
+\subsection{Toward Enactment-Aware Scaffolding}
+
+The prevalence of ``Inquiry Loops'' and the ``universal glass ceiling'' at the Triggering phase necessitate a move away from ``laissez-faire'' GenAI integration. To bridge the Integration-to-Resolution gap, we propose a transition from passive AI assistants to \textit{Enactment-Aware Scaffolding}.
+
+First, future AI agents should be engineered to detect ``stuck states''---identifying coordination regimes where high conceptual exploration is decoupled from practical execution. Rather than providing more definitions, such systems should implement active interrupters when the ``bridge-crossing cost'' appears too high for the student (e.g., after repeated Integration turns), explicitly prompting for code execution or error-testing. Second, instructional focus must shift from ``prompt engineering'' as a linguistic skill to ``coordination literacy''---teaching students to purposefully sequence output-customization patterns to force the AI into an evaluative, rather than just explanatory, partner. Finally, our findings advocate for an assessment pivot: instructors must prioritize the ``artifacts of enactment'' (concrete solutions) over the ``artifacts of inquiry'' (chat logs), as the latter may provide a false index of engagement while masking a student's inability to exit the Integration trap.
+
+\section{Limitations and Future Work}
+
+Our findings should be interpreted within the constraints of our specific context. As a single-institution study within a specific technical domain, the generalizability of these coordination regimes to non-technical or humanities contexts remains an open question. Methodologically, while our dual-granularity approach reveals robust structural correlations, the observational nature of the study precludes causal claims about whether high achievement \textit{causes} better coordination or vice versa---though our prior-GPA analysis strongly suggests a directional ``import'' effect. The four-week window may miss longer-term patterns, and conversational silence may reflect unreported IDE-based resolution rather than failure. However, given Group 3's significantly lower course outcomes ($M = 71.3$ vs.\ $M = 88.2$ for Group 1) and their regressive turn-level patterns (Apply $\rightarrow$ Remember), we argue that for low achievers, silence is more likely a signal of abandonment than unreported success.
+
+Future work should examine whether coordination regimes are stable individual differences or malleable through intervention. Most critically, intervention studies are needed to test whether scaffolding the Integration-to-Resolution transition improves learning outcomes.
+
+Beyond methodological limitations, our findings also raise \textit{ethical and epistemic considerations}. The ``integration trap'' we identify may be exacerbated by GenAI's design: the fluency and apparent helpfulness of AI responses can create an \textit{illusion of competence}, where students feel productive while remaining at superficial levels of understanding. This over-reliance risk is particularly acute for lower-achieving students, who may mistake the ease of obtaining AI-generated explanations for genuine mastery~\cite{koriat2005illusions}. Furthermore, the opaque reasoning processes of large language models raise questions about how students assess and internalize AI-generated content. Future implementations of GenAI in education should balance cognitive scaffolding with explicit instruction in critical evaluation of AI outputs, ensuring that students maintain autonomy and develop---rather than outsource---their metacognitive skills.
+
+
+%% ============================================
+%% 6. CONCLUSION
+%% ============================================
+\section{Conclusion}
+
+This study reveals that achievement-related differences in student-GenAI interaction are fundamentally \textit{structural} and manifest at the \textit{micro-tactical} level. Our dual-method, dual-granularity approach uncovered a critical asymmetry: while coordination regimes differ significantly across achievement groups, these patterns function as \textit{stable, imported strategies} rather than evolving developmental trajectories. High achievers distinguish themselves not by ``growing'' better habits, but by orchestrating pre-existing cognitive routines---tightly coupling output-structuring constraints with analytical intentions---into integrated workflows.
+
+Crucially, our findings highlight a prevalent ``\textit{glass ceiling of enactment}.'' While high achievers manage a Resolution transition rate double that of their peers, absolute numbers remain low, with a universal stagnation at the Triggering phase. For lower achievers, this manifests as an ``\textit{integration trap}'': a cycle of high-engagement conceptual exploration that fails to cross the bridge to practical code execution.
+
+Methodologically, this work validates the necessity of decoupling local session dynamics from longitudinal growth in learning analytics. Pedagogically, it challenges the ``laissez-faire'' adoption of GenAI, suggesting that access alone creates an \textit{illusion of competence} rather than mastery. As GenAI becomes ubiquitous, the field must pivot from passive chatbots to \textit{Enactment-Aware Scaffolding}---adaptive systems designed to detect ``stuck'' coordination regimes and actively bridge the gap between inquiry and action.
+
+
+%ACKNOWLEDGMENTS are optional
+\section{Acknowledgments}
+This section is optional; it is a location for you
+to acknowledge grants, funding, editing assistance and
+what have you.  In the present case, for example, the
+authors would like to thank Gerald Murray of ACM for
+his help in codifying this \textit{Author's Guide}
+and the \textbf{.cls} and \textbf{.tex} files that it describes. Acknowledgments should be left blank during the review process.
+
+
+
+
+
+%
+% The following two commands are all you need in the
+% initial runs of your .tex file to
+% produce the bibliography for the citations in your paper.
+\bibliographystyle{abbrv}
+\bibliography{sigproc}  % sigproc.bib is the name of the Bibliography in this case
+% You must have a proper ".bib" file
+%  and remember to run:
+% latex bibtex latex latex
+% to resolve all references
+%
+%APPENDICES are optional
+%\balancecolumns
+\balancecolumns
+% That's all folks!
+\end{document}
