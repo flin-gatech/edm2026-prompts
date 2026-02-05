@@ -135,7 +135,7 @@ Generative AI (GenAI) tools are transforming how students engage with learning, 
 
 \section{Introduction}
 
-The rapid integration of generative artificial intelligence (GenAI) tools such as ChatGPT into educational contexts has sparked both enthusiasm and concern~\cite{kasneci2023chatgpt,lo2023impact}. While these tools offer unprecedented opportunities for personalized, on-demand learning support, a critical question remains underexplored: how do students actually use GenAI during authentic learning activities, and does the quality of this use vary with academic achievement? While existing research has documented diverse usage patterns ranging from simple information retrieval to complex problem-solving assistance~\cite{SawalhaGhadeer2024Aspa,CromptonHelen2024TEAa}, initial investigations have primarily focused on cataloging prompt types and tabulating their frequencies. More recent work has begun to employ relational approaches such as Epistemic Network Analysis~\cite{LiWeiying2025CNLP} and Sequential Pattern Mining~\cite{agrawal1995mining} to capture how different interactional elements co-occur and sequence over time. However, few studies have combined these methods to systematically disentangle the structural differences (within-session coordination) from developmental trajectories (across-time evolution) in how high- and low-achieving students engage with GenAI.
+The rapid integration of generative artificial intelligence (GenAI) tools such as ChatGPT into educational contexts has sparked both enthusiasm and concern~\cite{kasneci2023chatgpt,lo2023impact}. While these tools offer unprecedented opportunities for personalized, on-demand learning support, a critical question remains underexplored: how do students actually use GenAI during authentic learning activities, and does the quality of this use vary with academic achievement? Although existing research has documented diverse usage patterns (e.g., information retrieval, code generation, problem-solving assistance)~\cite{SawalhaGhadeer2024Aspa,CromptonHelen2024TEAa}, prior work has primarily focused on cataloging prompt types and tabulating their frequencies. More recent work has begun to employ relational approaches such as Epistemic Network Analysis~\cite{LiWeiying2025CNLP} and Sequential Pattern Mining~\cite{agrawal1995mining} to capture how different interactional elements co-occur and sequence over time. However, few studies have combined these methods to systematically disentangle the structural differences (within-session coordination) from developmental trajectories (across-time evolution) in how high- and low-achieving students engage with GenAI.
 
 We introduce ``coordination regimes'' to characterize the structural differences in student-GenAI interactions. A coordination regime describes the patterned ways in which students combine three layers of interaction: (1) cognitive goals (learning intention, operationalized via Bloom's taxonomy~\cite{anderson2001taxonomy}), (2) structural strategies (prompt pattern, via the Prompt Pattern Catalog~\cite{white2023prompt}), and (3) inquiry trajectories (cognitive presence, via the Community of Inquiry framework~\cite{garrison2000critical}). We argue that achievement-related differences in GenAI-supported learning are best understood not as differences in isolated behaviors, but from how these three layers are orchestrated within local problem-solving sessions.
  
@@ -159,27 +159,29 @@ To achieve these objectives, we address the following research questions:
 
 \subsection{Student Interaction with Generative AI}
 
-Since the public release of ChatGPT in late 2022~\cite{kasneci2023chatgpt}, research on student-GenAI interaction has rapidly evolved. Moving beyond initial efforts to catalog basic functional use cases (e.g., information retrieval versus content generation)~\cite{DengRuiqi2025DCes,CromptonHelen2024TEAa}, recent scholarship has focused on identifying distinct \textit{interaction profiles}. For instance, Güner et al.~\cite{GünerHacer2025Aitc} identified five AI interaction profiles in programming education, demonstrating that students exhibit stable individual differences in how they engage with AI assistants.
-
-While predominant approaches have focused on discrete behaviors, recent studies have begun to adopt network-based methods to capture the relational structure of interactions~\cite{LiWeiying2025CNLP}. To understand the mechanisms underlying these interaction profiles, however, we must look beyond general usage categories to the specific structural strategies students employ to elicit AI responses---namely, prompt engineering.
+Understanding how students interact with GenAI requires attending to individual differences in interaction style. Güner et al.~\cite{GünerHacer2025Aitc} identified five AI interaction profiles in programming education, demonstrating that students exhibit stable individual differences in how they engage with AI assistants. Li et al.~\cite{LiWeiying2025CNLP} extended this line of inquiry by adopting network-based methods to capture the relational structure of interactions. To understand the mechanisms underlying these profiles, however, we must look beyond general usage categories. Since prompts serve as the primary observable interface through which students externalize their learning intentions and shape AI responses, examining the specific structural strategies students employ---namely, prompt engineering---offers a window into the cognitive processes driving these interaction differences.
 
 \subsection{Prompt Engineering and Learning}
 
-The Prompt Pattern Catalog~\cite{white2023prompt} provides a systematic vocabulary for describing how users structure inputs to elicit useful GenAI outputs. Patterns such as Output Automater, Visualization Generator, Recipe, and Reflection capture reusable strategies for shaping AI responses. Emerging research suggests that prompt engineering skills mediate learning outcomes~\cite{sun2024investigating}. Students who employ more sophisticated prompting strategies tend to receive higher-quality AI support.
+The Prompt Pattern Catalog~\cite{white2023prompt} provides a systematic vocabulary for describing how users structure inputs to elicit useful GenAI outputs. Patterns such as Output Automater, Visualization Generator, Recipe, and Reflection capture reusable strategies for shaping AI responses. Emerging research suggests that prompt engineering skills are associated with learning outcomes~\cite{sun2024investigating}. Students who employ more sophisticated prompting strategies tend to receive higher-quality AI support.
 
-Yet little is known about how prompting strategies combine with learning intentions and inquiry processes in naturalistic educational settings. While prompt patterns capture the \textit{structure} of individual turns, they do not account for the \textit{temporal trajectory} of the learning process. To characterize how these turns advance (or fail to advance) the inquiry over time, we adopt the Community of Inquiry framework.
+Yet little is known about how prompting strategies combine with learning intentions and inquiry processes in naturalistic educational settings---or whether such combinations differ systematically across learners.
+
+\subsection{Learning Intentions and Cognitive Goals}
+
+While prompting strategies capture how students structure their inputs, they do not reveal what students are trying to accomplish. Bloom's revised taxonomy~\cite{anderson2001taxonomy} provides a well-established framework for categorizing cognitive goals, from lower-order processes (Remember, Understand) to higher-order reasoning (Analyze, Evaluate, Create). In traditional learning contexts, research has consistently shown that higher-achieving students engage more frequently in higher-order cognitive activities~\cite{crowe2008biology}. However, whether this pattern holds in GenAI-mediated learning---where AI can readily supply answers to both simple and complex queries---remains an open question. Understanding the learning intentions behind student prompts is thus essential for characterizing the quality, not just the form, of student-GenAI interaction.
 
 \subsection{Cognitive Presence and Inquiry}
 
 The Community of Inquiry (CoI) framework~\cite{garrison2000critical} has been widely used to analyze learning in online environments. The Cognitive Presence construct, based on Dewey's model of practical inquiry, describes four phases of inquiry---from initial problem recognition through exploration and meaning-making to eventual resolution (see Table~\ref{tab:cognitive_presence} for operational definitions). Prior research suggests that learners frequently struggle to progress toward Resolution without sufficient instructional structure and facilitation~\cite{garrison2005facilitating}.
 
-GenAI presents a new context for cognitive presence, potentially accelerating inquiry phases while also enabling stagnation in early phases. Given that effective GenAI interaction likely involves the orchestration of these three dimensions---intention, prompting, and inquiry phase---identifying achievement-related differences requires a method capable of modeling their interdependent structure. This motivates our combined use of relational and temporal analytics.
+GenAI presents a new context for cognitive presence. While AI-generated responses may lower barriers to exploration by providing immediate, fluent explanations, this very fluency could also enable prolonged stagnation in early inquiry phases---a possibility consistent with research on illusions of competence in learning~\cite{koriat2005illusions}. Given that effective GenAI interaction likely involves the orchestration of these three dimensions---intention, prompting, and inquiry phase---identifying achievement-related differences requires a method capable of modeling their interdependent structure. This motivates our combined use of relational and temporal analytics.
 
 \subsection{Structural and Temporal Analytics}
 
 Epistemic Network Analysis (ENA)~\cite{shaffer2016tutorial} is a quantitative method for modeling the co-occurrence structure of coded discourse elements. Recent work has begun applying ENA to human-AI interaction data~\cite{LiWeiying2025CNLP}, demonstrating its utility for capturing structural patterns in technology-mediated learning.
 
-However, while ENA excels at capturing the structure of interactions within a session, it aggregates data over time windows, potentially masking the specific chronological sequences of events. To address this, we complement ENA with Sequential Pattern Mining (SPM)~\cite{agrawal1995mining}, a technique for discovering frequent subsequences in temporal data. By integrating ENA's structural modeling with SPM's trajectory analysis, we can systematically distinguish between the \textit{coordination structure} (how elements fit together) and the \textit{developmental sequence} (how elements unfold over time) of student-GenAI interactions.
+However, while ENA excels at capturing the structure of interactions within a session, it aggregates data over time windows, potentially masking the specific chronological sequences of events. To address this, we complement ENA with Sequential Pattern Mining (SPM)~\cite{agrawal1995mining}, a technique for discovering frequent subsequences in temporal data. By integrating ENA's structural modeling with SPM's trajectory analysis, we can systematically distinguish between the coordination structure (how elements fit together) and the developmental sequence (how elements unfold over time) of student-GenAI interactions.
 
 %% ============================================
 %% 3. METHOD
@@ -346,9 +348,10 @@ Networks were projected into two-dimensional space using SVD. Group comparisons 
 
 We employed Sequential Pattern Mining (SPM)~\cite{agrawal1995mining} at two granularities:
 
-\textbf{Turn-level SPM.} We extracted bigram (2-gram) and trigram (3-gram) patterns---representing sequences of two and three consecutive codes respectively---from coded turn sequences within each session~\cite{agrawal1995mining}. This analysis was conducted separately for each coding dimension (Learning Intention, Prompt Pattern, Cognitive Presence) to characterize dimension-specific progressions. For each session, we constructed an ordered sequence of codes (e.g., $\langle \text{Remember} \rightarrow \text{Understand} \rightarrow \text{Apply} \rangle$). Patterns were counted at the session level with minimum support threshold of 3\% (appearing in at least 13 sessions). Group comparisons used chi-square tests with Benjamini-Hochberg (BH) correction for multiple comparisons~\cite{benjamini1995controlling}. Effect sizes were quantified using Cram\'{e}r's $V$~\cite{cohen1988statistical}, with group overrepresentation determined by standardized residuals.
+\textbf{Turn-level SPM.} We extracted bigram and trigram patterns from coded turn sequences within each session for Learning Intention and Cognitive Presence (Prompt Pattern was excluded as 84\% of prompts lacked identifiable patterns). Group comparisons used chi-square tests with Benjamini-Hochberg (BH) correction~\cite{benjamini1995controlling}, with effect sizes quantified using Cram\'{e}r's $V$~\cite{cohen1988statistical}.
 
-\textbf{Weekly-level SPM.} For each student, we constructed a sequence of weekly coordination patterns (e.g., Week 6: Apply-dominant, Week 7: Analyze-dominant) and extracted frequent subsequences with minimum support of 5\%, which were then compared across achievement groups.
+\textbf{Weekly-level SPM.} To capture longitudinal development, we constructed a sequence of weekly dominant codes for each student based on aggregated weekly profiles. The same statistical approach was applied.
+
 
 %% ============================================
 %% 4. RESULTS
@@ -363,10 +366,6 @@ The ENA projection (\autoref{fig:ena_bloom_combined}) captured 34.9\% (SVD1) and
 Group 1 was positioned on the positive side of SVD1, with networks extending into Analyze and Evaluate. Understand functioned as a central hub linking multiple intentions, suggesting that conceptual clarification frequently served as a bridge to deeper reasoning rather than an endpoint. Groups 2 and 3 showed concentrated connections in the lower--mid portion of the taxonomy (Remember--Understand--Apply), with noticeably weaker reinforcement toward higher-order intentions (see \autoref{fig:ena_bloom_combined}).
 
 Pairwise comparisons (\autoref{fig:ena_bloom_combined} and Table~\ref{tab:ena_bloom}) indicated that differences involving Group 1 were statistically significant with medium-to-large effect sizes, while Group 2 vs. Group 3 was not significant, indicating that lower-achieving tiers share structurally similar learning intention networks.
-
-Notably, while \textit{Create} appeared less frequently than lower-order codes, pairwise comparisons revealed a significant trend: higher-achieving students were increasingly inclined to co-occur other cognitive codes with \textit{Create}. As shown in the network contrasts, the connectivity of \textit{Create} strengthens with achievement level, suggesting that Group 1 students are uniquely positioned to begin harnessing GenAI for creative synthesis, engaging in early forms of generative problem-solving that are largely absent in the networks of lower-achieving peers.
-
-
 
 \begin{table*}[t]
 \centering
@@ -458,9 +457,9 @@ III & 2 & 46 & 0.02 & -0.04 & 0.36 & 0.15 & $t(81.92)=0.77$ & $t(64.58)=-0.47$ &
 \label{fig:ena_prompt_combined}
 \end{figure*}
 
-The distinction across tiers is not a unique inventory of advanced patterns among higher achievers, but rather the \textit{degree of integration} among output-customization patterns---most coherently coupled for higher achievers.
+The distinction across tiers is not a unique inventory of advanced patterns among higher achievers, but rather the degree of integration among output-customization patterns---most coherently coupled for higher achievers.
 
-\textit{A critical observation concerns what was absent across all tiers.} Many catalog patterns (e.g., \textit{Meta Language Creation}, \textit{Flipped Interaction}, \textit{Game Play}, \textit{Persona}) occurred infrequently, leaving group networks primarily driven by a small subset of Output Customization patterns~\cite{white2023prompt}. This indicates a \textit{universal ceiling in prompt literacy}: students across all achievement levels drew from a largely shared, limited repertoire of strategies. The ``high achiever advantage'' is therefore not defined by the \textit{breadth} of their toolkit, but by the \textit{strategic depth} of its application---specifically, the tighter coordination of the same basic tools.
+\textit{A critical observation concerns what was absent across all tiers.} Many catalog patterns (e.g., \textit{Meta Language Creation}, \textit{Flipped Interaction}, \textit{Game Play}, \textit{Persona}) occurred infrequently, leaving group networks primarily driven by a small subset of Output Customization patterns~\cite{white2023prompt}. This indicates that students across all achievement levels drew from a largely shared, limited repertoire of strategies.
 
 \subsection{RQ3: Cognitive Presence Networks}
 
@@ -477,7 +476,7 @@ The distinction across tiers is not a unique inventory of advanced patterns amon
 \label{fig:ena_cognitive_combined}
 \end{figure*}
 
-The cognitive presence projection \autoref{fig:ena_cognitive_combined} was dominated by SVD1 (68.5\%), with SVD2 capturing 21.5\%. \textit{Group 3 showed a distinctive upward shift on SVD2, toward the Integration region of the space.}
+The cognitive presence projection \autoref{fig:ena_cognitive_combined} was dominated by SVD1 (68.5\%), with SVD2 capturing 21.5\%. Group 3 showed a distinctive upward shift on SVD2, toward the Integration region of the space.
 
 This finding represents the most striking achievement-related pattern. While Groups 1 and 2 remained clustered around the Triggering--Exploration core with modest pull toward Resolution, Group 3 exhibited a statistically significant displacement toward Integration (\autoref{fig:ena_cognitive_combined} and Table~\ref{tab:ena_cognitive}).
 
@@ -512,9 +511,9 @@ This indicates that when lower-achieving students engage in exploration, it more
 
 \subsection{Sequential Analysis of Interaction Dimensions}
 
-While ENA revealed the static co-occurrence structure of interactions, SPM allows us to examine their temporal dynamics. We applied SPM to Learning Intention (RQ1) and Cognitive Presence (RQ3) to uncover micro-tactical sequences that distinguish achievement groups.
+While ENA revealed the static co-occurrence structure of interactions, SPM allows us to examine their temporal dynamics. We applied SPM to Learning Intention (RQ1) and Cognitive Presence (RQ3) to uncover micro-tactical sequences that distinguish achievement groups. For Prompt Pattern (RQ2), the high prevalence of unstructured prompts (84\% lacked identifiable patterns) precluded meaningful sequential analysis; pattern usage rates showed no significant group differences ($\chi^2 = 0.54$, $p = .765$).
 
-Our dual-granularity analysis yielded contrasting results: while \textit{weekly-level} patterns showed no significant differences after correction (confirming that students do not ``develop'' distinct trajectories over weeks), \textit{turn-level} analysis revealed significant micro-tactical differences.
+Our dual-granularity analysis yielded contrasting results: while weekly-level patterns showed no significant differences after correction (confirming that students do not ``develop'' distinct trajectories over weeks), turn-level analysis revealed significant micro-tactical differences.
 
 \subsubsection{Temporal Patterns in Learning Intention (RQ1)}
 
@@ -545,7 +544,7 @@ Apply $\rightarrow$ Remember & 23.0\% & 13.5\% & 29.0\% & .149 & G3$\dagger$ \\
 
 These patterns reveal a clear \textit{progressive learning signature} for high achievers: they systematically advance through Bloom's levels---from memory recall to understanding to application to evaluation---at rates 2--3 times higher than low achievers. In contrast, Group 3 showed a marginally significant \textit{regressive} pattern (Apply $\rightarrow$ Remember, $V = .149$), suggesting cognitive ``backsliding'' where application attempts revert to basic recall rather than progressing to higher-order evaluation.
 
-Trigram analysis reinforced this finding: the pattern Remember $\rightarrow$ Understand $\rightarrow$ Apply appeared in 6.3\% of high-achiever sessions versus 2.2\% for low achievers and only 0.6\% for middle achievers ($V = .144$, $p = .012$).
+Trigram analysis reinforced this finding: the pattern Remember $\rightarrow$ Understand $\rightarrow$ Apply appeared in 6.3\% of high-achiever sessions versus 2.2\% for low achievers and only 0.6\% for middle achievers ($V = .144$, $p = .012$). The unexpectedly low rate for middle achievers may reflect their tendency to remain at the Analyze level (see Table~\ref{tab:spm_weekly_bloom}: 32.6\% Analyze-dominant weeks for G2 vs.\ 6.5\% for G1), bypassing the foundational Remember $\rightarrow$ Understand $\rightarrow$ Apply progression.
 
 \subsubsection{Temporal Patterns in Cognitive Presence (RQ3)}
 
@@ -578,34 +577,64 @@ Exploration $\rightarrow$ Resolution & 6.5\% & 3.3\% & 3.4\% & .073 & G1 \\
 \end{table*}
 
 
-A notable finding is that \textit{all marginally significant patterns were overrepresented in Group 1}, with no distinctive patterns for Groups 2 or 3. This suggests that high achievers engage more \textit{actively} with GenAI---cycling between triggering questions and exploratory inquiry---while middle and low achievers lack identifiable strategic patterns, indicating limited strategic awareness in their interaction behaviors.
+A notable finding is that all marginally significant patterns were overrepresented in Group 1, with no distinctive patterns for Groups 2 or 3. This suggests that high achievers engage more actively with GenAI---cycling between triggering questions and exploratory inquiry---while middle and low achievers lack identifiable strategic patterns, indicating limited strategic awareness in their interaction behaviors.
 
-\textbf{The Glass Ceiling.} Despite these activity differences, all groups remained predominantly in the Triggering phase (75.1\% of all coded turns), with Integration (3.2\%) and Resolution (4.4\%) rarely observed. This \textit{universal ceiling} suggests that GenAI interaction, regardless of achievement level, fails to support deep cognitive engagement.
+\textbf{The Glass Ceiling.} Despite these activity differences, all groups remained predominantly in the Triggering phase (75.1\% of all coded turns), with Integration (3.2\%) and Resolution (4.4\%) rarely observed, indicating that sustained deep cognitive engagement was rare across all groups.
 
 \subsubsection{Weekly-Level Developmental Patterns}
 
-In contrast to the turn-level findings, weekly-level SPM yielded no significant patterns after BH correction (Table~\ref{tab:spm_weekly}), suggesting that coordination regimes are \textit{imported} rather than \textit{developed}.
+In contrast to the turn-level findings, weekly-level SPM yielded few significant patterns after BH correction (Tables~\ref{tab:spm_weekly_bloom} and \ref{tab:spm_weekly_cog}). The only exception was Analyze-dominant weeks, unexpectedly overrepresented in G2 (32.6\%) rather than G1 (6.5\%), suggesting middle achievers may remain ``stuck'' in analytical comparison while high achievers progress more rapidly. Cognitive Presence showed no significant differences, with Triggering dominating all groups (95--100\%), reinforcing the glass ceiling finding. The scarcity of weekly-level patterns, combined with significant turn-level differences, suggests that coordination regimes are \textit{imported} rather than \textit{developed}.
 
 \begin{table}[h]
-\caption{Top Weekly-Level Patterns (Before BH Correction)}
-\label{tab:spm_weekly}
+\caption{Bloom's Taxonomy Weekly-Level Patterns}
+\label{tab:spm_weekly_bloom}
 \small
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Pattern} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{$\chi^2$} & \textbf{$V$} \\
 \midrule
-Evaluate & 67.3\% & 54.3\% & 36.8\% & 8.14 & .25 \\
-Analyze $\rightarrow$ Analyze & 3.8\% & 17.4\% & 10.5\% & 5.01 & .24 \\
-Triggering$\times$4 & 35.3\% & 39.1\% & 11.1\% & 6.41 & .25 \\
+\multicolumn{6}{l}{\textit{Weekly Dominant Codes (Unigrams):}} \\
+Analyze & 6.5\% & 32.6\% & 6.9\% & 13.54 & .34** \\
+Remember & 76.1\% & 60.5\% & 72.4\% & 2.72 & .15 \\
+Evaluate & 28.3\% & 27.9\% & 17.2\% & 1.36 & .11 \\
+\midrule
+\multicolumn{6}{l}{\textit{Weekly Transitions (Bigrams):}} \\
+Analyze $\rightarrow$ Analyze & 0.0\% & 14.0\% & 3.4\% & 8.17 & .26* \\
+Analyze $\rightarrow$ Apply & 2.2\% & 14.0\% & 0.0\% & 7.98 & .26* \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item Note: All patterns non-significant after BH correction ($p_{adj} > .05$).
+\item Note: **Significant at BH-corrected $\alpha = .05$; *$p < .05$ before BH correction. Analyze unigram overrepresented in G2.
 \end{tablenotes}
 \end{table}
 
-This null finding at the weekly level, combined with significant turn-level patterns, suggests that achievement-related differences manifest as \textit{stable micro-tactical strategies} within sessions rather than evolving learning trajectories across time.
+\begin{table}[h]
+\caption{Cognitive Presence Weekly-Level Patterns}
+\label{tab:spm_weekly_cog}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Pattern} & \textbf{G1} & \textbf{G2} & \textbf{G3} & \textbf{$\chi^2$} & \textbf{$V$} \\
+\midrule
+\multicolumn{6}{l}{\textit{Weekly Dominant Phases (Unigrams):}} \\
+Triggering & 100\% & 95.2\% & 96.3\% & 2.08 & .14 \\
+Exploration & 35.6\% & 21.4\% & 44.4\% & 4.30 & .19 \\
+Resolution & 2.2\% & 7.1\% & 7.4\% & 1.38 & .11 \\
+\midrule
+\multicolumn{6}{l}{\textit{Weekly Transitions (Bigrams):}} \\
+Trig $\rightarrow$ Trig & 88.9\% & 90.5\% & 92.6\% & 0.27 & .05 \\
+Trig $\rightarrow$ Exp & 28.9\% & 14.3\% & 22.2\% & 2.71 & .15 \\
+Exp $\rightarrow$ Trig & 20.0\% & 14.3\% & 33.3\% & 3.64 & .18 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Note: All patterns non-significant after BH correction ($p_{adj} > .05$). Trig = Triggering; Exp = Exploration.
+\end{tablenotes}
+\end{table}
+
+
 %% ============================================
 %% 5. DISCUSSION
 %% ============================================
@@ -613,21 +642,13 @@ This null finding at the weekly level, combined with significant turn-level patt
 
 \subsection{The Integration Trap and Glass Ceiling}
 
-Our most consequential finding is that lower-achieving students exhibit a distinctive cognitive presence pattern: their GenAI interactions are more strongly aligned with Integration than Resolution. We term this pattern the ``\textit{integration trap}''---a tendency to consolidate understanding without transitioning to resolution-oriented inquiry. Importantly, this pattern may reflect an adaptive response to perceived knowledge gaps rather than a cognitive deficiency; these students engage in meaning-making and consolidation without progressing to the application and testing that characterizes complete inquiry cycles.
+Our most consequential finding is that lower-achieving students exhibit a distinctive cognitive presence pattern: their GenAI interactions are more strongly aligned with Integration than Resolution. We term this pattern the ``integration trap''---a tendency to consolidate understanding without transitioning to resolution-oriented inquiry. Importantly, this pattern may reflect an adaptive response to perceived knowledge gaps rather than a cognitive deficiency; these students engage in meaning-making and consolidation without progressing to the application and testing that characterizes complete inquiry cycles.
 
-To quantify this effect, we calculated transition probabilities from the Exploration phase across groups,revealing a stark \textit{gradient of enactment}: Group 1 converted 6.5\% of Exploration turns into Resolution, roughly double the rates of Groups 2 (3.3\%) and 3 (3.4\%). This roughly 2:1 ratio between high and lower achievers reveals a consequential disparity in the capacity to translate exploration into enacted problem-solving.
+To quantify this effect, we calculated transition probabilities from the Exploration phase across groups, revealing a stark gradient of enactment: Group 1 converted 6.5\% of Exploration turns into Resolution, roughly double the rates of Groups 2 (3.3\%) and 3 (3.4\%). This roughly 2:1 ratio reveals a consequential disparity in the capacity to translate exploration into enacted problem-solving.
 
-This low overall conversion rate---even among high achievers---represents a ``\textit{glass ceiling}'' of enactment. The universally low transition to Resolution suggests that current GenAI interaction paradigms fail to scaffold progression beyond exploratory inquiry. Historically, struggling students might have disengaged early when facing technical barriers. With GenAI, however, \textit{barriers to inquiry are lowered}, leading to a new paradox: these students are \textit{not disengaged}---they actively sustain inquiry cycles---but they may develop an \textit{illusion of competence}~\cite{koriat2005illusions}. The fluency of AI responses allows them to feel productive in the Exploration/Integration phases, masking the challenge of crossing the bridge to Resolution.
+This low overall conversion rate---even among high achievers---represents a ``glass ceiling'' of enactment. The universally low transition to Resolution suggests that current GenAI interaction paradigms fail to scaffold progression beyond exploratory inquiry. Historically, struggling students might have disengaged early when facing technical barriers. With GenAI, however, barriers to inquiry are lowered, leading to a new paradox: these students are not disengaged---they actively sustain inquiry cycles---but they may develop an illusion of competence~\cite{koriat2005illusions}. The fluency of AI responses allows them to feel productive in the Exploration/Integration phases, masking the challenge of crossing the bridge to Resolution.
 
-Several mechanisms may conspire to create this trap. GenAI's semantic fluency 
-generates a \textit{metacognitive paradox}: it lowers the friction of Exploration while 
-raising the threshold for recognizing that understanding remains untested~\cite{koriat2005illusions}. 
-Compounding this, the transition to Resolution demands both higher cognitive load~\cite{sweller1988cognitive} 
-and affective resilience to face execution failure~\cite{covington1992making}---a ``bridge-crossing cost'' 
-that lower achievers may rationally avoid.
-
-
-The 'trap' refers not to Integration itself, but to stagnation without crossing to Resolution. While Groups 2 and 3 successfully engage in synthesis (e.g., "I see, so X connects to Y"), their substantially lower transition rates (roughly half that of Group 1) suggest this synthesis often remains unconsolidated. Lacking the critical enactment phase that transforms abstract understanding into functional competence, their inquiry forms a "closed loop" rather than a progressive bridge.
+This trap may arise from GenAI's semantic fluency, which lowers the friction of Exploration while raising the threshold for recognizing untested understanding~\cite{koriat2005illusions}. The transition to Resolution also demands higher cognitive load~\cite{sweller1988cognitive} and affective resilience~\cite{covington1992making}---a ``bridge-crossing cost'' that lower achievers may rationally avoid. While Groups 2 and 3 successfully engage in synthesis, their substantially lower transition rates suggest this synthesis often remains unconsolidated, forming a ``closed loop'' rather than a progressive bridge.
 
 To illuminate the qualitative nature of this gap, we present vignettes---representative dialogue excerpts---from contrasting students (Figure~\ref{fig:vignette_comparison}).
 
@@ -692,20 +713,20 @@ Finally, it is noteworthy that higher-achieving students were more likely to eng
 \section{Implications}
 
 \subsection{From Static Traits to Local Dynamics}
-Our dual-granularity SPM analysis yields a critical methodological asymmetry: while micro-tactical patterns (turn-level) significantly differentiate achievement groups, these patterns remain remarkably stagnant at the macro-developmental (weekly) level. This finding challenges the assumption that students naturally evolve their GenAI interaction strategies through exposure. Instead, it suggests that students ``import'' stable coordination regimes rather than developing them through short-term exposure. This aligns with Winne and Hadwin's~\cite{winne1998studying} self-regulated learning model, viewing interaction patterns as externalizations of stable internal standards. Crucially, unregulated GenAI access may thus reinforce existing stratification---a digital ``Matthew Effect'' where students with stronger self-regulation~\cite{zimmerman:hal-00702963} leverage AI to extend their advantage, leaving others trapped. Educational interventions must therefore move beyond passive ``access'' to provide active structural scaffolding that disrupts these stable, low-efficacy regimes. This underscores a paradigm shift: learning analytics must decouple local session dynamics from long-term trajectories, focusing on rapid, turn-by-turn cognitive progression as the key signal of achievement. Our results suggest that in open-ended technical domains, the ``signal'' for achievement lies in the rapid, turn-by-turn cognitive progression (e.g., the Bloom-level transitions) rather than in slow-moving longitudinal growth.
+Our dual-granularity SPM analysis yields a critical methodological asymmetry: while micro-tactical patterns (turn-level) significantly differentiate achievement groups, these patterns remain remarkably stagnant at the macro-developmental (weekly) level. This finding challenges the assumption that students naturally evolve their GenAI interaction strategies through exposure. Instead, it suggests that students ``import'' stable coordination regimes rather than developing them through short-term exposure. This aligns with Winne and Hadwin's~\cite{winne1998studying} self-regulated learning model, viewing interaction patterns as externalizations of stable internal standards. Crucially, unregulated GenAI access may thus reinforce existing stratification---a digital ``Matthew Effect'' where students with stronger self-regulation~\cite{zimmerman:hal-00702963} leverage AI to extend their advantage, leaving others trapped. Educational interventions must therefore move beyond passive ``access'' to provide active structural scaffolding that disrupts these stable, low-efficacy regimes. This underscores a paradigm shift: learning analytics must decouple local session dynamics from long-term trajectories. Our results suggest that in open-ended technical domains, the key diagnostic signal lies in rapid, turn-by-turn cognitive progression---such as the Bloom-level transitions we identified---rather than slow-moving longitudinal growth. Early detection of regressive patterns (e.g., Apply $\rightarrow$ Remember) may thus serve as an actionable indicator for timely intervention.
 \subsection{Toward Enactment-Aware Scaffolding}
 
 The prevalence of ``Inquiry Loops'' and the ``universal glass ceiling'' at the Triggering phase necessitate a move away from ``laissez-faire'' GenAI integration. To bridge the Integration-to-Resolution gap, we propose a transition from passive AI assistants to \textit{Enactment-Aware Scaffolding}.
 
-First, future AI agents should be engineered to detect ``stuck states''---identifying coordination regimes where high conceptual exploration is decoupled from practical execution. Rather than providing more definitions, such systems should implement active interrupters when the ``bridge-crossing cost'' appears too high for the student (e.g., after repeated Integration turns), explicitly prompting for code execution or error-testing. Second, instructional focus must shift from ``prompt engineering'' as a linguistic skill to ``coordination literacy''---teaching students to purposefully sequence output-customization patterns to force the AI into an evaluative, rather than just explanatory, partner. Finally, our findings advocate for an assessment pivot: instructors must prioritize the ``artifacts of enactment'' (concrete solutions) over the ``artifacts of inquiry'' (chat logs), as the latter may provide a false index of engagement while masking a student's inability to exit the Integration trap.
+First, future AI agents should be engineered to detect ``stuck states''---identifying coordination regimes where high conceptual exploration is decoupled from practical execution. Rather than providing more definitions, such systems should implement active interrupters when the ``bridge-crossing cost'' appears too high (e.g., detecting repeated Integration loops of $>3$ turns without code execution), explicitly prompting for testing or debugging. Second, instructional focus must shift from ``prompt engineering'' as a linguistic skill to ``coordination literacy''---teaching students to purposefully sequence output-customization patterns to force the AI into an evaluative, rather than just explanatory, partner. Finally, our findings advocate for an assessment pivot: instructors must prioritize the ``artifacts of enactment'' (concrete solutions) over the ``artifacts of inquiry'' (chat logs), as the latter may provide a false index of engagement while masking a student's inability to exit the Integration trap.
 
 \section{Limitations and Future Work}
 
-Our findings should be interpreted within the constraints of our specific context. As a single-institution study within a specific technical domain, the generalizability of these coordination regimes to non-technical or humanities contexts remains an open question. Methodologically, while our dual-granularity approach reveals robust structural correlations, the observational nature of the study precludes causal claims about whether high achievement \textit{causes} better coordination or vice versa---though our prior-GPA analysis strongly suggests a directional ``import'' effect. The four-week window may miss longer-term patterns, and conversational silence may reflect unreported IDE-based resolution rather than failure. However, given Group 3's significantly lower course outcomes ($M = 71.3$ vs.\ $M = 88.2$ for Group 1) and their regressive turn-level patterns (Apply $\rightarrow$ Remember), we argue that for low achievers, silence is more likely a signal of abandonment than unreported success.
+Our findings should be interpreted within the constraints of our specific context. As a single-institution study within a specific technical domain, the generalizability of these coordination regimes to non-technical or humanities contexts remains an open question. Methodologically, while our dual-granularity approach reveals robust structural correlations, the observational nature of the study precludes causal claims about whether high achievement causes better coordination or vice versa---though our prior-GPA analysis strongly suggests a directional ``import'' effect. The four-week window may miss longer-term patterns, and conversational silence---periods where students stopped querying the AI---may reflect unreported IDE-based resolution rather than failure. However, given Group 3's significantly lower course outcomes ($M = 71.3$ vs.\\ $M = 88.2$ for Group 1) and their regressive turn-level patterns (Apply $\rightarrow$ Remember), we argue that for low achievers, silence is more likely a signal of abandonment than unreported success.
 
 Future work should examine whether coordination regimes are stable individual differences or malleable through intervention. Most critically, intervention studies are needed to test whether scaffolding the Integration-to-Resolution transition improves learning outcomes.
 
-Beyond methodological limitations, our findings also raise \textit{ethical and epistemic considerations}. The ``integration trap'' we identify may be exacerbated by GenAI's design: the fluency and apparent helpfulness of AI responses can create an \textit{illusion of competence}, where students feel productive while remaining at superficial levels of understanding. This over-reliance risk is particularly acute for lower-achieving students, who may mistake the ease of obtaining AI-generated explanations for genuine mastery~\cite{koriat2005illusions}. Furthermore, the opaque reasoning processes of large language models raise questions about how students assess and internalize AI-generated content. Future implementations of GenAI in education should balance cognitive scaffolding with explicit instruction in critical evaluation of AI outputs, ensuring that students maintain autonomy and develop---rather than outsource---their metacognitive skills.
+Beyond methodological limitations, our findings also raise ethical and epistemic considerations. The ``integration trap'' we identify may be exacerbated by GenAI's design: the fluency and apparent helpfulness of AI responses can create an illusion of competence, where students feel productive while remaining at superficial levels of understanding. This over-reliance risk is particularly acute for lower-achieving students, who may mistake the ease of obtaining AI-generated explanations for genuine mastery~\cite{koriat2005illusions}. Furthermore, the opaque reasoning processes of large language models raise questions about how students assess and internalize AI-generated content. Future implementations of GenAI in education should balance cognitive scaffolding with explicit instruction in critical evaluation of AI outputs, ensuring that students maintain autonomy and develop---rather than outsource---their metacognitive skills.
 
 
 %% ============================================
@@ -715,9 +736,9 @@ Beyond methodological limitations, our findings also raise \textit{ethical and e
 
 This study reveals that achievement-related differences in student-GenAI interaction are fundamentally \textit{structural} and manifest at the \textit{micro-tactical} level. Our dual-method, dual-granularity approach uncovered a critical asymmetry: while coordination regimes differ significantly across achievement groups, these patterns function as \textit{stable, imported strategies} rather than evolving developmental trajectories. High achievers distinguish themselves not by ``growing'' better habits, but by orchestrating pre-existing cognitive routines---tightly coupling output-structuring constraints with analytical intentions---into integrated workflows.
 
-Crucially, our findings highlight a prevalent ``\textit{glass ceiling of enactment}.'' While high achievers manage a Resolution transition rate double that of their peers, absolute numbers remain low, with a universal stagnation at the Triggering phase. For lower achievers, this manifests as an ``\textit{integration trap}'': a cycle of high-engagement conceptual exploration that fails to cross the bridge to practical code execution.
-
-Methodologically, this work validates the necessity of decoupling local session dynamics from longitudinal growth in learning analytics. Pedagogically, it challenges the ``laissez-faire'' adoption of GenAI, suggesting that access alone creates an \textit{illusion of competence} rather than mastery. As GenAI becomes ubiquitous, the field must pivot from passive chatbots to \textit{Enactment-Aware Scaffolding}---adaptive systems designed to detect ``stuck'' coordination regimes and actively bridge the gap between inquiry and action.
+Crucially, our findings highlight a prevalent ``glass ceiling of enactment.'' While high achievers manage a Resolution transition rate double that of their peers, absolute numbers remain low, with a universal stagnation at the Triggering phase. For lower achievers, this manifests as an ``integration trap'': a cycle of high-engagement conceptual exploration that fails to cross the bridge to practical code execution.
+    
+Methodologically, this work validates the necessity of decoupling local session dynamics from longitudinal growth in learning analytics. Pedagogically, it challenges the ``laissez-faire'' adoption of GenAI, suggesting that access alone creates an illusion of competence rather than mastery. As GenAI becomes ubiquitous, the field must pivot from passive chatbots to Enactment-Aware Scaffolding---adaptive systems designed to detect ``stuck'' coordination regimes and actively bridge the gap between inquiry and action.
 
 
 %ACKNOWLEDGMENTS are optional
